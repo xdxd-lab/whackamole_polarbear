@@ -39,7 +39,7 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/system-libraries
-          key: system-libraries-${{ steps.playwright.outputs.image }}-chromium-${{ steps.playwright.outputs.version }}
+          key: system-libraries-v2-${{ steps.playwright.outputs.image }}-chromium-${{ steps.playwright.outputs.version }}
       - name: Install Chromium system libraries
         run: scripts/ci/system-libraries.sh chromium
       - name: Install Chromium
@@ -103,7 +103,7 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/system-libraries
-          key: system-libraries-${{ steps.playwright.outputs.image }}-${{ matrix.browser }}-${{ steps.playwright.outputs.version }}
+          key: system-libraries-v2-${{ steps.playwright.outputs.image }}-${{ matrix.browser }}-${{ steps.playwright.outputs.version }}
       - name: Install ${{ matrix.browser }} system libraries
         run: scripts/ci/system-libraries.sh ${{ matrix.browser }}${{ matrix.browser == 'firefox' && ' pulseaudio' || '' }}
       - name: Install ${{ matrix.browser }}
@@ -186,7 +186,7 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/system-libraries
-          key: system-libraries-${{ steps.playwright.outputs.image }}-chromium-${{ steps.playwright.outputs.version }}
+          key: system-libraries-v2-${{ steps.playwright.outputs.image }}-chromium-${{ steps.playwright.outputs.version }}
       - name: Install Chromium system libraries
         run: scripts/ci/system-libraries.sh chromium
       - name: Install Chromium
