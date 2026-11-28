@@ -69,15 +69,21 @@ test('a repeat visit reuses cached images, as GitHub Pages allows for 10 minutes
   }
 });
 
-test('loads exactly the three official images, listed music and no retired files', async () => {
+test('loads only the three official sheets, listed music and published scenery', async () => {
   const harness = await startHarness();
   const game = await Game.open(harness);
   try {
     const paths = harness.server.requests.map(request => request.pathname);
     const images = paths.filter(pathname => pathname.endsWith('.avif')).sort();
     assert.deepEqual(images, Object.values(manifest.atlases).map(atlas => `/${atlas.url}`).sort());
-    assert.deepEqual(paths.filter(pathname => /\.webp$|assets\/(style\.css|app\.js)$/.test(pathname)), []);
-    assert.deepEqual(paths.filter(pathname => pathname !== '/' && !pathname.endsWith('.avif') && !/\.(js|css)$/.test(pathname) && !MUSIC.includes(pathname)), []);
+    assert.deepEqual(paths.filter(pathname => /assets\/(style\.css|app\.js)$/.test(pathname)), []);
+    const scenery = new Set([
+      'aurora-wide.webp', 'aurora-portrait.webp', 'mountains.svg', 'lake.svg', 'floes.svg', 'floes-near.svg',
+      'terrain-portrait.svg', 'reflection.svg', 'reflection-portrait.svg', 'snow-tile.svg',
+      'visitor-char.svg', 'visitor-seal.svg', 'visitor-stoat.svg', 'visitor-lemming.svg', 'visitor-ice.svg', 'visitor-snowbank.svg',
+    ].map(file => '/assets/ice-lake/' + file));
+    assert.deepEqual(paths.filter(pathname => pathname !== '/' && !images.includes(pathname) &&
+      !/\.(js|css)$/.test(pathname) && !MUSIC.includes(pathname) && !scenery.has(pathname)), []);
   } finally {
     await game.close();
     await harness.close();

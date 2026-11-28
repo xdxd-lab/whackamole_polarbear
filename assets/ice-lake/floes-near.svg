@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<defs><linearGradient id="top" x2="0" y2="1"><stop stop-color="#f8feff"/><stop offset="1" stop-color="#a5dbec"/></linearGradient><linearGradient id="edge" x2="0.6" y2="1"><stop stop-color="#93cce4"/><stop offset="1" stop-color="#3885aa"/></linearGradient></defs>
+<g transform="translate(149 1290) scale(2.870)">
+<polygon points="-42.0,3.0 -22.0,-10.0 29.0,-13.0 51.0,5.0 38.0,18.0 -4.0,20.0 -48.0,11.0" fill="#225a82" opacity=".26"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 40.0,11.0 -9.0,17.0 -47.0,8.0" fill="url(#edge)"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 34.0,5.0 -9.0,9.0 -41.0,5.0" fill="url(#top)"/>
+<path d="M-40 0L-24 -8 -11 -6 10 -10 26 -7 36 -1 M-32 9l20 4 36-5" fill="none" stroke="#f8ffff" stroke-width="1.12" opacity=".82"/>
+<path d="M-23 -11l12 5 3 7 18 4m12-17l-7 7 5 5" fill="none" stroke="#5a9cc0" stroke-width=".62" opacity=".5"/>
+</g>
+<g transform="translate(520 1370) scale(2.530)">
+<polygon points="-42.0,3.0 -22.0,-10.0 29.0,-13.0 51.0,5.0 38.0,18.0 -4.0,20.0 -48.0,11.0" fill="#225a82" opacity=".26"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 40.0,11.0 -9.0,17.0 -47.0,8.0" fill="url(#edge)"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 34.0,5.0 -9.0,9.0 -41.0,5.0" fill="url(#top)"/>
+<path d="M-40 0L-24 -8 -11 -6 10 -10 26 -7 36 -1 M-32 9l20 4 36-5" fill="none" stroke="#f8ffff" stroke-width="1.12" opacity=".82"/>
+<path d="M-23 -11l12 5 3 7 18 4m12-17l-7 7 5 5" fill="none" stroke="#5a9cc0" stroke-width=".62" opacity=".5"/>
+</g>
+<g transform="translate(943 1341) scale(1.050)">
+<polygon points="-42.0,3.0 -22.0,-10.0 29.0,-13.0 51.0,5.0 38.0,18.0 -4.0,20.0 -48.0,11.0" fill="#225a82" opacity=".26"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 40.0,11.0 -9.0,17.0 -47.0,8.0" fill="url(#edge)"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 34.0,5.0 -9.0,9.0 -41.0,5.0" fill="url(#top)"/>
+<path d="M-40 0L-24 -8 -11 -6 10 -10 26 -7 36 -1 M-32 9l20 4 36-5" fill="none" stroke="#f8ffff" stroke-width="1.12" opacity=".82"/>
+<path d="M-23 -11l12 5 3 7 18 4m12-17l-7 7 5 5" fill="none" stroke="#5a9cc0" stroke-width=".62" opacity=".5"/>
+</g>
+<g transform="translate(1929 1288) scale(2.890)">
+<polygon points="-42.0,3.0 -22.0,-10.0 29.0,-13.0 51.0,5.0 38.0,18.0 -4.0,20.0 -48.0,11.0" fill="#225a82" opacity=".26"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 40.0,11.0 -9.0,17.0 -47.0,8.0" fill="url(#edge)"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 34.0,5.0 -9.0,9.0 -41.0,5.0" fill="url(#top)"/>
+<path d="M-40 0L-24 -8 -11 -6 10 -10 26 -7 36 -1 M-32 9l20 4 36-5" fill="none" stroke="#f8ffff" stroke-width="1.12" opacity=".82"/>
+<path d="M-23 -11l12 5 3 7 18 4m12-17l-7 7 5 5" fill="none" stroke="#5a9cc0" stroke-width=".62" opacity=".5"/>
+</g>
+<g transform="translate(2267 1343) scale(3.110)">
+<polygon points="-42.0,3.0 -22.0,-10.0 29.0,-13.0 51.0,5.0 38.0,18.0 -4.0,20.0 -48.0,11.0" fill="#225a82" opacity=".26"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 40.0,11.0 -9.0,17.0 -47.0,8.0" fill="url(#edge)"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 34.0,5.0 -9.0,9.0 -41.0,5.0" fill="url(#top)"/>
+<path d="M-40 0L-24 -8 -11 -6 10 -10 26 -7 36 -1 M-32 9l20 4 36-5" fill="none" stroke="#f8ffff" stroke-width="1.12" opacity=".82"/>
+<path d="M-23 -11l12 5 3 7 18 4m12-17l-7 7 5 5" fill="none" stroke="#5a9cc0" stroke-width=".62" opacity=".5"/>
+</g>
+<g transform="translate(1617 1277) scale(0.940)">
+<polygon points="-42.0,3.0 -22.0,-10.0 29.0,-13.0 51.0,5.0 38.0,18.0 -4.0,20.0 -48.0,11.0" fill="#225a82" opacity=".26"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 40.0,11.0 -9.0,17.0 -47.0,8.0" fill="url(#edge)"/>
+<polygon points="-48.0,-3.0 -28.0,-16.0 22.0,-15.0 50.0,-4.0 34.0,5.0 -9.0,9.0 -41.0,5.0" fill="url(#top)"/>
+<path d="M-40 0L-24 -8 -11 -6 10 -10 26 -7 36 -1 M-32 9l20 4 36-5" fill="none" stroke="#f8ffff" stroke-width="1.12" opacity=".82"/>
+<path d="M-23 -11l12 5 3 7 18 4m12-17l-7 7 5 5" fill="none" stroke="#5a9cc0" stroke-width=".62" opacity=".5"/>
+</g>
+</svg>
