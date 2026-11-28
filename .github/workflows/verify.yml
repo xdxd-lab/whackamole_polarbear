@@ -13,7 +13,8 @@ permissions:
 jobs:
   verify:
     name: Assets, rules and replays
-    runs-on: ubuntu-latest
+    # Playwright 1.56.1 cannot install Chromium on the newer Ubuntu 26.04 image.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -151,7 +152,8 @@ jobs:
     # The total comes from the matrix below, so the shard list is the one place to change it.
     name: Mutation check ${{ matrix.shard }}/${{ strategy.job-total }}
     needs: verify
-    runs-on: ubuntu-latest
+    # Playwright 1.56.1 cannot install Chromium on the newer Ubuntu 26.04 image.
+    runs-on: ubuntu-24.04
     # About 170 runner-minutes in all (V24, 142 cases at about 70 s), so 12 runners take about
     # 14 minutes each and the slowest about 16. 30 leaves room for more cases. The shard count
     # is in the job name, which branch protection lists by name: change the count and the
