@@ -67,7 +67,7 @@ const MUTANTS = {
   'hidden page keeps playing': replace("document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});", ''),
   'hidden page ends the round instead of pausing': replace('if(document.hidden)pause();', 'if(document.hidden&&running)finish();'),
   'coming back continues without a tap': replace('if(document.hidden)pause();', 'if(document.hidden)pause();else resume();'),
-  'the clock runs on through a pause': replace('paused=false;started+=away;', 'paused=false;'),
+  'the clock runs on through a pause': replace('started+=away;actors.forEach', 'actors.forEach'),
   'a pause eats the target window': replace('actors.forEach(a=>a.deadline+=away);', ''),
   'a pause keeps only the first target\'s window': replace('actors.forEach(a=>a.deadline+=away);', 'if(actors[0])actors[0].deadline+=away;'),
   'hard sends no pairs': replace('pairEvery: 3, pairDelay: 200}', 'pairEvery: 0, pairDelay: 200}'),
@@ -175,7 +175,18 @@ const MUTANTS = {
   'tap marks resize instead of scaling': replace("{opacity:0,transform:'scale(1)'}]);\n    if(kind==='miss')return;", "{opacity:0,transform:'scale(1)',width:size*2+'px'}]);\n    if(kind==='miss')return;"),
   'tap marks pile up': replace('.finished.then(remove,remove);', ';'),
   'reduced motion still bounces the character': replace('if(calm.matches)return;', ''),
-  'reduced motion snow keeps falling': replace('.snow-layer{animation:none;will-change:auto}', ''),
+  // The scene-wide rule also stops snow. Break both safeguards for snow only.
+  'reduced motion snow keeps falling': async ({html, setHtml, read, write}) => {
+    const source = await html();
+    const scenePath = 'assets/ice-lake/scene.css';
+    const scene = await read(scenePath);
+    const inlineStop = '.snow-layer{animation:none;will-change:auto}';
+    const sceneStop = '.ice-scene *{animation:none!important;transform:none}';
+    if (!source.includes(inlineStop) || !scene.includes(sceneStop)) return false;
+    await setHtml(source.replace(inlineStop, ''));
+    await write(scenePath, scene.replace(sceneStop, '.ice-scene *:not(.snow-layer){animation:none!important;transform:none}'));
+    return true;
+  },
   'reduced motion hides the toast': replace('.toast.show{animation:none;opacity:1;transform:translate(-50%,-8px)}', ''),
   'toast never clears': replace("toastTimer=setTimeout(()=>el.classList.remove('show'),550);", ''),
   'hit no longer locks the position': replace('a.m.style.bottom=cs.bottom;', ''),
