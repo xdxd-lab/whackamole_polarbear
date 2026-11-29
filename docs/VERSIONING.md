@@ -43,6 +43,8 @@
 - 玩家看得出或聽得出差別 → 次版；看不出差別（重新壓縮、換格式）→ 修補版。
 - 新素材要同時更新 `deployment/` 裡的清單（圖片是 `v16-release.json`，音樂是 `music.json`）與 `index.html` 裡對應的路徑或雜湊，自動檢查會核對。
 
+歷史查核：[V16 的舊素材清理紀錄](https://github.com/xdxd-lab/whackamole_polarbear/blob/2cb8600849f99ea23663ebfe142411e98afcfc10/deployment/cleanup-20260909.json)與[當時的上線紀錄](https://github.com/xdxd-lab/whackamole_polarbear/blob/fa061998c3fec700d9e6f1d23f06a45d9d74316a/deployment/publish-v16.txt)保留在原提交，不作為現行部署設定。
+
 ## 版號寫在哪裡
 
 唯一的來源是遊戲程式裡的 `const VERSION = '19.0.0';`（目前在 `index.html`），頁面會把它放在 `<html data-game-version>`。下列地方必須和它一致，`tests/version.test.mjs` 會打開頁面自動檢查前五項：
