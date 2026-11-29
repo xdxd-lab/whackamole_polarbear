@@ -19,7 +19,9 @@ if [ -e "$store/complete" ]; then
     echo "Kept from an earlier run: the runner image already has everything."
     exit 0
   fi
-  if sudo dpkg --install --skip-same-version --refuse-downgrade "$store"/*.deb; then
+  # Resolve the whole cached set before unpacking anything. Installing with
+  # dpkg individually can leave the runner half-configured on a version conflict.
+  if sudo apt-get install -y --no-download --no-install-recommends "$store"/*.deb; then
     echo "Installed $(ls "$store"/*.deb | wc -l) packages kept from an earlier run, without the network."
     exit 0
   fi
@@ -37,6 +39,9 @@ CONF
 sudo apt-get clean
 
 install() {
+  if [ -n "$(sudo dpkg --audit)" ]; then
+    sudo timeout --kill-after=10 120 apt-get -f install -y --no-install-recommends || return 1
+  fi
   # As root, so that a timeout can stop apt itself and not only the npx in front of it.
   sudo env "PATH=$PATH" timeout --kill-after=10 300 npx playwright install-deps "$browser" || return 1
   [ $# -eq 0 ] || sudo timeout --kill-after=10 120 apt-get install -y --no-install-recommends "$@"
@@ -45,7 +50,17 @@ install() {
 for attempt in 1 2; do
   if install "$@"; then
     rm -f "$store"/*.deb "$store/complete"
-    cp /var/cache/apt/archives/*.deb "$store"/ 2> /dev/null || true
+    # Keep only the versions apt ultimately installed. A partially failed
+    # attempt can leave incompatible, older archives in the download directory.
+    for deb in /var/cache/apt/archives/*.deb; do
+      [ -f "$deb" ] || continue
+      package=$(dpkg-deb -f "$deb" Package) || continue
+      arch=$(dpkg-deb -f "$deb" Architecture) || continue
+      version=$(dpkg-deb -f "$deb" Version) || continue
+      [ "$arch" != all ] && package="$package:$arch"
+      [ "$(dpkg-query -W -f='${db:Status-Status} ${Version}' "$package" 2>/dev/null)" = "installed $version" ] &&
+        cp -- "$deb" "$store"/
+    done
     touch "$store/complete"
     echo "Installed from the package servers; kept $(find "$store" -name '*.deb' | wc -l) packages for later runs."
     exit 0
