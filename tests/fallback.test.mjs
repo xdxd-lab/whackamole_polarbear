@@ -17,7 +17,7 @@ async function playWithout(before, format) {
   const harness = await startHarness();
   const game = await Game.open(harness, { before });
   try {
-    const images = harness.server.requests.map(request => request.pathname).filter(pathname => /\.(avif|webp|png)$/.test(pathname)).sort();
+    const images = harness.server.requests.map(request => request.pathname).filter(pathname => /^\/assets\/v16-20260909\/.*\.(avif|webp|png)$/.test(pathname)).sort();
     assert.deepEqual(images, SPECIES.map(name => `/${manifest.fallbacks[format][name].url}`).sort(), `loads only the ${format} sheets`);
     assert.equal(await game.page.evaluate(() => document.documentElement.dataset.spriteFormat), format);
     const points = { bear: 0, fox: 3, penguin: 1 };

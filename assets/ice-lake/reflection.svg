@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<defs><radialGradient id="greenGlaze">
+      <stop stop-color="#a2ecca" stop-opacity=".59"/>
+      <stop offset=".36" stop-color="#70d4b9" stop-opacity=".36"/>
+      <stop offset=".73" stop-color="#5db7bc" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#569eb9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mauveGlaze">
+      <stop stop-color="#b9ace7" stop-opacity=".42"/>
+      <stop offset=".46" stop-color="#9389c8" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#8885b4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampGlow">
+      <stop stop-color="#ffd899" stop-opacity=".66"/>
+      <stop offset=".4" stop-color="#e1a16d" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#e1a16d" stop-opacity="0"/>
+    </radialGradient></defs>
+<ellipse rx="123" ry="12" transform="translate(58 1239) rotate(-13)" fill="url(#greenGlaze)" opacity="0.56"/>
+<ellipse rx="54" ry="5" transform="translate(213 1207) rotate(-13)" fill="url(#greenGlaze)" opacity="0.34"/>
+<ellipse rx="82" ry="11" transform="translate(308 1281) rotate(-17)" fill="url(#greenGlaze)" opacity="0.41"/>
+<ellipse rx="39" ry="5" transform="translate(373 1258) rotate(-18)" fill="url(#greenGlaze)" opacity="0.34"/>
+<ellipse rx="118" ry="8" transform="translate(644 1201) rotate(-13)" fill="url(#mauveGlaze)" opacity="0.6"/>
+<ellipse rx="51" ry="7" transform="translate(560 1235) rotate(-15)" fill="url(#mauveGlaze)" opacity="0.62"/>
+<ellipse rx="102" ry="12" transform="translate(1122 1419) rotate(-26)" fill="url(#greenGlaze)" opacity="0.57"/>
+<ellipse rx="42" ry="4" transform="translate(1209 1376) rotate(-19)" fill="url(#greenGlaze)" opacity="0.68"/>
+<ellipse rx="72" ry="10" transform="translate(1288 1377) rotate(-21)" fill="url(#greenGlaze)" opacity="0.64"/>
+<ellipse rx="35" ry="5" transform="translate(1374 1346) rotate(-16)" fill="url(#greenGlaze)" opacity="0.3"/>
+<ellipse rx="61" ry="13" transform="translate(1508 1372) rotate(-11)" fill="url(#mauveGlaze)" opacity="0.54"/>
+<ellipse rx="86" ry="11" transform="translate(1650 1379) rotate(-7)" fill="url(#mauveGlaze)" opacity="0.39"/>
+<ellipse rx="135" ry="8" transform="translate(1931 1272) rotate(-9)" fill="url(#mauveGlaze)" opacity="0.68"/>
+<ellipse rx="51" ry="6" transform="translate(2105 1253) rotate(-13)" fill="url(#mauveGlaze)" opacity="0.58"/>
+<ellipse rx="110" ry="12" transform="translate(2344 1327) rotate(-19)" fill="url(#greenGlaze)" opacity="0.56"/>
+<ellipse rx="95" ry="8" transform="translate(2456 1289) rotate(-17)" fill="url(#greenGlaze)" opacity="0.58"/>
+<g transform="translate(189 788) scale(1.04)">
+<ellipse cx="34" cy="-24" rx="12.5" ry="10.8" fill="url(#lampGlow)"/>
+<path d="M32-26l5-.8v6l-5 .8Z" fill="#ffe0a2" opacity=".72"/>
+<ellipse cx="35" cy="4" rx="17.5" ry="4.5" transform="rotate(2 32 4)" fill="url(#lampGlow)" opacity=".51"/>
+</g>
+</svg>

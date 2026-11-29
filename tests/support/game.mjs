@@ -36,8 +36,8 @@ export async function startHarness(options) {
 }
 
 export class Game {
-  static async open(harness, { viewport = { width: 900, height: 900 }, storage = {}, ready = true, reducedMotion = 'no-preference', before } = {}) {
-    const context = await harness.browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion });
+  static async open(harness, { viewport = { width: 900, height: 900 }, storage = {}, ready = true, reducedMotion = 'no-preference', hasTouch = false, before } = {}) {
+    const context = await harness.browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion, hasTouch });
     await context.addInitScript({ path: INIT_SCRIPT });
     if (before) await context.addInitScript(before.script, before.arg);
     await context.addInitScript(entries => {
