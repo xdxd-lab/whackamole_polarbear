@@ -1,5 +1,7 @@
 # 雪地敲敲樂 · Whackamole Polarbear
 
+![極光下的冰湖：北極熊拉著小雪橇，海豹和魚在冰洞相遇，白鼬與雪地旅鼠探頭。](./docs/images/polar-life-banner.webp)
+
 [![Verify game](https://github.com/xdxd-lab/whackamole_polarbear/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/xdxd-lab/whackamole_polarbear/actions/workflows/verify.yml)
 
 **[開始遊戲（GitHub Pages）](https://xdxd-lab.github.io/whackamole_polarbear/)**
