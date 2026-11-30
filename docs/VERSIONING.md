@@ -68,7 +68,7 @@
 1. 依上面的表決定新版號。
 2. 改 `index.html` 的三處、`README.md`、`scripts/mutation-check.mjs` 裡的版號與日期。
 3. 在 `CHANGELOG.md` 最上面加一筆，用玩家看得懂的話寫，分成「新增」「變更」「修正」「移除」；只影響開發的放在「給開發者」。最下面補上該版的連結。
-4. 等 CI 全部通過（包含突變檢查）再合併，使用 merge commit。
+4. 確認一般瀏覽器測試和 PR 所列的必要狀態檢查通過後再合併。
 5. 合併後在那個 merge commit 上打標籤並建立 Release，內容貼上 CHANGELOG 的那一筆：
 
    ```sh

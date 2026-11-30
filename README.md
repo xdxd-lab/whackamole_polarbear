@@ -39,7 +39,7 @@
 
 ## 自動化驗證
 
-每次推送至 `main`、提出 Pull Request 或手動執行時，GitHub Actions 會在 Chromium、Firefox、WebKit 三種瀏覽器各跑一次下列檢查（突變檢查只在 Chromium，分 5 組平行執行）。8 個工作全部通過才能合併到 `main`。測試只觀察玩家看得到的結果（畫面、音效、震動、儲存的最高分），所以整理或搬動程式碼不會誤判。
+推送至 `main`、提出 Pull Request 或手動執行時，GitHub Actions 會用 Chromium、Firefox、WebKit 檢查遊戲。工作流程另用 Chromium 跑突變檢查：沿用原本的 12 組編號，現行不執行第 7、10 組。工作流程列出的工作和 GitHub 分支保護要求通過的工作不是同一張清單；合併時以 PR 顯示的必要狀態檢查為準。
 
 | 檢查 | 內容 |
 |---|---|
