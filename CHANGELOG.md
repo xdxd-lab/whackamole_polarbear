@@ -2,6 +2,24 @@
 
 這裡記錄玩家會感受到的變更，最新的在最上面。版號怎麼決定見 [docs/VERSIONING.md](./docs/VERSIONING.md)。
 
+## [25.1.0] - 2026-11-29
+
+### 新增
+
+- 雪地背景有晨光、暮色、月夜、飄雪和極光。冰川、藍冰洞和小屋在手機直式另行構圖。魚、海豹會從冰洞附近出現；白鼬、雪鼠從雪堆探頭。
+- 偏好減少動態效果時，背景維持靜態白天。
+
+### 變更與修正
+
+- 不採用試玩版的固定 80% 寬。觸控與滑鼠都用原本的自適應方形九宮格；短橫向螢幕把按鈕放在棋盤旁。
+- 晝夜動畫不再透進九宮格；太早敲中還沒探頭的角色，仍會保留洞口，不閃成空白方格。
+- 對局期間阻止雙指誤縮放，暫停與結算等非遊玩狀態仍可使用瀏覽器縮放。
+- 遊戲標題與難度選單文字置中，音樂署名不再造成棋盤位移。計分、難度、出現節奏、音效和最高分不變。
+
+### 給開發者
+
+- CI 的三個瀏覽器和突變檢查統一用 Ubuntu 24.04。保留所有檢查；Playwright 1.56.1 無法在新版 runner 的 Ubuntu 26.04 安裝 Chromium。
+
 ## [25.0.1] - 2026-11-16
 
 ### 修正
@@ -264,6 +282,7 @@ V20 改了一局進行中的兩條規則；計分方式、每局 30 秒與各難
 
 V15 以前沒有留下逐版紀錄，可以從 git 歷史查到。
 
+[25.1.0]: https://github.com/xdxd-lab/whackamole_polarbear/releases/tag/v25.1.0
 [25.0.1]: https://github.com/xdxd-lab/whackamole_polarbear/releases/tag/v25.0.1
 [25.0.0]: https://github.com/xdxd-lab/whackamole_polarbear/releases/tag/v25.0.0
 [24.0.0]: https://github.com/xdxd-lab/whackamole_polarbear/releases/tag/v24.0.0

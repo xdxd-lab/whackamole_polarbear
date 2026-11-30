@@ -233,3 +233,60 @@ for (const [width, height] of VIEWPORTS) {
     });
   });
 }
+
+for (const [width, height] of [[320, 568], [390, 844], [568, 320], [640, 360], [844, 390], [768, 1024], [1280, 720]]) {
+  test(`touch uses the original responsive square board at ${width}x${height}`, async () => {
+    const touch = await Game.open(harness, { viewport: { width, height }, hasTouch: true });
+    const mouse = await Game.open(harness, { viewport: { width, height } });
+    try {
+      await touch.startWith('penguin', 4);
+      await mouse.startWith('penguin', 4);
+      const selectors = ['#startBtn', '#difficulty', '#soundBtn', '#board'];
+      const boxes = await inspect(touch, selectors);
+      assertInside(boxes, 'touch round');
+      const board = boxes['#board'];
+      const ref = (await inspect(mouse, ['#board']))['#board'];
+      assert.ok(Math.abs(board.width - board.height) <= 1, 'The game grid must be square');
+      assert.ok(Math.abs(board.width - ref.width) <= 1 && Math.abs(board.left - ref.left) <= 1,
+        'Touch does not impose its own width or placement');
+      if (width > height && height <= 560) {
+        assert.ok(board.right < boxes['#startBtn'].left, 'Landscape controls must be beside the board');
+      }
+      for (const hole of await touch.page.locator('.hole').all()) {
+        const box = await hole.boundingBox();
+        assert.ok(box && box.width >= MIN_TOUCH_TARGET && box.height >= MIN_TOUCH_TARGET,
+          `Each touch target must be at least ${MIN_TOUCH_TARGET}px: ${JSON.stringify(box)}`);
+      }
+      await touch.page.locator('.hole').nth(4).tap();
+      assert.equal(await touch.number('#score'), 1, 'A touch on a penguin scores');
+      assert.equal(await touch.page.evaluate(() => document.scrollingElement.scrollHeight <= innerHeight), true);
+    } finally {
+      await touch.close();
+      await mouse.close();
+    }
+  });
+}
+
+for (const [width, height, hasTouch] of [[1280, 720, false], [390, 844, true], [568, 320, true]]) {
+  test(`centred title and difficulty at ${width}x${height}`, async () => {
+    const game = await Game.open(harness, { viewport: { width, height }, hasTouch });
+    try {
+      const styles = await game.page.evaluate(() => {
+        const css = selector => getComputedStyle(document.querySelector(selector));
+        const choice = css('#difficulty');
+        return {
+          title: css('.brand h1').justifyContent, subtitle: css('.brand p').textAlign,
+          selection: choice.textAlignLast, symmetric: choice.paddingLeft === choice.paddingRight,
+          buttons: [...document.querySelectorAll('.btn')].map(button => getComputedStyle(button).textAlign),
+        };
+      });
+      assert.deepEqual(styles, { title: 'center', subtitle: 'center', selection: 'center', symmetric: true, buttons: ['center', 'center', 'center'] });
+      assert.equal(await game.page.locator('#difficulty').inputValue(), 'normal');
+      await game.choose('hard');
+      assert.equal(await game.page.locator('#difficulty').inputValue(), 'hard');
+      assertInside(await inspect(game, ['#difficulty', '#startBtn', '#soundBtn']), 'centred controls');
+    } finally {
+      await game.close();
+    }
+  });
+}

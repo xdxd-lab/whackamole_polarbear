@@ -67,7 +67,7 @@ const MUTANTS = {
   'hidden page keeps playing': replace("document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});", ''),
   'hidden page ends the round instead of pausing': replace('if(document.hidden)pause();', 'if(document.hidden&&running)finish();'),
   'coming back continues without a tap': replace('if(document.hidden)pause();', 'if(document.hidden)pause();else resume();'),
-  'the clock runs on through a pause': replace('paused=false;started+=away;', 'paused=false;'),
+  'the clock runs on through a pause': replace('started+=away;actors.forEach', 'actors.forEach'),
   'a pause eats the target window': replace('actors.forEach(a=>a.deadline+=away);', ''),
   'a pause keeps only the first target\'s window': replace('actors.forEach(a=>a.deadline+=away);', 'if(actors[0])actors[0].deadline+=away;'),
   'hard sends no pairs': replace('pairEvery: 3, pairDelay: 200}', 'pairEvery: 0, pairDelay: 200}'),
@@ -128,8 +128,8 @@ const MUTANTS = {
   'score message back in one fixed place': replace("el.style.top=Math.max(box.top-area.top+10,el.offsetHeight+2)+'px';", ''),
   'score message may cover the scoreboard': replace('Math.max(box.top-area.top+10,el.offsetHeight+2)', '(box.top-area.top+10)'),
   'score message may leave the board area': replace('area.width-half)', 'area.width+half)'),
-  'version changed in the script but not on the page': replace("const VERSION = '25.0.1';", "const VERSION = '25.0.2';"),
-  'version shown without its release date': replace('· 版本 25.0.1<span class="date">（2026-11-16）</span>', '· 版本 25.0.1'),
+  'version changed in the script but not on the page': replace("const VERSION = '25.1.0';", "const VERSION = '25.1.1';"),
+  'version shown without its release date': replace('· 版本 25.1.0<span class="date">（2026-11-29）</span>', '· 版本 25.1.0'),
   'small screens keep the release date in the footer': replace('@container (max-width:330px){.foot .date{display:none}}', ''),
   'footer line free to break': replace('.foot>span:first-child{white-space:nowrap}', ''),
   'a narrow footer cuts the composers short': replace("credits.classList.toggle('brief',cut);", ''),
@@ -175,7 +175,18 @@ const MUTANTS = {
   'tap marks resize instead of scaling': replace("{opacity:0,transform:'scale(1)'}]);\n    if(kind==='miss')return;", "{opacity:0,transform:'scale(1)',width:size*2+'px'}]);\n    if(kind==='miss')return;"),
   'tap marks pile up': replace('.finished.then(remove,remove);', ';'),
   'reduced motion still bounces the character': replace('if(calm.matches)return;', ''),
-  'reduced motion snow keeps falling': replace('.snow-layer{animation:none;will-change:auto}', ''),
+  // The scene-wide rule also stops snow. Break both safeguards for snow only.
+  'reduced motion snow keeps falling': async ({html, setHtml, read, write}) => {
+    const source = await html();
+    const scenePath = 'assets/ice-lake/scene.css';
+    const scene = await read(scenePath);
+    const inlineStop = '.snow-layer{animation:none;will-change:auto}';
+    const sceneStop = '.ice-scene *{animation:none!important;transform:none}';
+    if (!source.includes(inlineStop) || !scene.includes(sceneStop)) return false;
+    await setHtml(source.replace(inlineStop, ''));
+    await write(scenePath, scene.replace(sceneStop, '.ice-scene *:not(.snow-layer){animation:none!important;transform:none}'));
+    return true;
+  },
   'reduced motion hides the toast': replace('.toast.show{animation:none;opacity:1;transform:translate(-50%,-8px)}', ''),
   'toast never clears': replace("toastTimer=setTimeout(()=>el.classList.remove('show'),550);", ''),
   'hit no longer locks the position': replace('a.m.style.bottom=cs.bottom;', ''),
@@ -204,9 +215,9 @@ const EQUIVALENTS = {
   },
   // A release changes the number everywhere it is written, and nothing else.
   'version bumped': async ({ html, setHtml, read, write }) => {
-    const bump = text => text.replaceAll('25.0.1', '25.0.2').replaceAll('2026-11-16', '2026-12-01');
+    const bump = text => text.replaceAll('25.1.0', '25.1.1').replaceAll('2026-11-29', '2026-12-01');
     const source = await html();
-    if (!source.includes("const VERSION = '25.0.1';")) return false;
+    if (!source.includes("const VERSION = '25.1.0';")) return false;
     await setHtml(bump(source));
     await write('README.md', bump(await read('README.md')));
     await write('CHANGELOG.md', bump(await read('CHANGELOG.md')));
